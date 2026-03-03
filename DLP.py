@@ -2,7 +2,7 @@ from Crypto.Util.number import inverse
 from math import isqrt
 import time
 
-def adittionPoints(p: tuple, q: tuple, a: int, b: int, prime: int) -> tuple:
+def additionPoints(p: tuple, q: tuple, a: int, b: int, prime: int) -> tuple:
     if p == (0,1,0):
         return q
     elif q == (0,1,0):
@@ -39,7 +39,7 @@ def kP(a: int, b: int, p: int, point: tuple, k:int) -> tuple:
     kp = doublingPoint(point, a, b, p)
     i=2
     while i != k:
-        kp = adittionPoints(kp, point, a, b, p)
+        kp = additionPoints(kp, point, a, b, p)
         i += 1
     return kp
 
@@ -49,13 +49,13 @@ def dlpInEc(a: int, b: int, p: int, point: tuple, generator: tuple) -> int:
     for i in range(2, hasse_theorem+1):
         if result == point:
             return i
-        result = adittionPoints(result, generator, a, b, p)
+        result = additionPoints(result, generator, a, b, p)
     return None
 
 if __name__ == "__main__":
     while 1:
         print("\n\t\t----- DLP in EC -----")
-        print("1) kP\n2) DLP in elliptic curves")
+        print("1) kP\n2) DLP in elliptic curves\n3) Exit")
         option = int(input("\nSelect an option: "))
         
         match option:
@@ -78,3 +78,6 @@ if __name__ == "__main__":
                     print(f"\n{point} = k{generator} where k = {k}\nTime: {total_time:.10f} seconds")
                 else:
                     print(f"\nNo result found :(\nTime: {total_time:.10f} seconds")
+                    
+            case 3:
+                exit(0)
